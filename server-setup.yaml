@@ -1,0 +1,65 @@
+# The shared ranch. It follows the releases in goyalvibhor/sunfall-ranch-game.
+# RUNNER is server/run.py from the game's repository, compressed.
+services:
+  ranch:
+    image: python:3.13-slim
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 20s
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 0.5
+    pids_limit: 100
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID]
+    security_opt: ["no-new-privileges:true"]
+    logging: {driver: json-file, options: {max-size: 5m, max-file: "2"}}
+    ports: ["24565:24565/udp"]
+    volumes: ["ranch-data:/data"]
+    environment:
+      RANCH_CODE: ${RANCH_CODE}
+      RUNNER: >-
+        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
+        AGobF4SxxGf7AgAAAAAEWVo=
+    command:
+      - python3
+      - -c
+      - import os,base64,lzma;exec(lzma.decompress(base64.b64decode(os.environ["RUNNER"].replace(" ",""))))
+volumes:
+  ranch-data:
