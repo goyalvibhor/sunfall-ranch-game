@@ -1,7 +1,7 @@
 # Sunfall Ranch
 
-A small co-op ranch game for Windows.
+latest.json describes the newest version of the game and is made automatically.
+The game itself is on the update server (server/downloads.py), where friends and
+the ranch get it. Any version can be built again from its tag in the other repository.
 
-**[Download the game](https://github.com/goyalvibhor/sunfall-ranch-game/raw/main/Sunfall-Ranch-for-Windows.zip)**, unzip it, and double-click `Sunfall Ranch.exe`. It updates itself when it starts.
-
-The files here are made automatically. The newest version is 16.
+The newest version is 17.
