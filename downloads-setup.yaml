@@ -1,0 +1,82 @@
+# The update server, apart from everything else on this computer.
+# PROGRAM is server/downloads.py from the game's repository, compressed.
+# FRIENDS holds name:sha256(key) for each person who may have updates.
+name: sunfall-updates
+services:
+  downloads:
+    image: python:3.13-slim
+    restart: unless-stopped
+    init: true
+    mem_limit: 192m
+    memswap_limit: 192m
+    cpus: 0.4
+    pids_limit: 60
+    read_only: true
+    tmpfs: ["/tmp:size=8m"]
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID]
+    security_opt: ["no-new-privileges:true"]
+    logging: {driver: json-file, options: {max-size: 5m, max-file: "2"}}
+    ports: ["24566:24566/tcp"]
+    volumes: ["files:/files", "private:/private"]
+    environment:
+      FRIENDS: ${FRIENDS}
+      PROGRAM: >-
+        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
+    command:
+      - python3
+      - -c
+      - import os,base64,lzma;exec(lzma.decompress(base64.b64decode(os.environ["PROGRAM"].replace(" ",""))))
+volumes:
+  files:
+    name: sunfall-updates-files
+  private:
